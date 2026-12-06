@@ -2308,7 +2308,7 @@ const V = [
 ];
 const tabsEl = $('vtabs'), valsEl = $('vals');
 tabsEl.innerHTML = V.map((v, i) => '<button type="button" role="tab" id="vt' + i + '" aria-controls="vp' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i ? -1 : 0) + '">' + v[0] + '</button>').join('') + h(KNIFE, L, 'kn');
-valsEl.innerHTML = V.map((v, i) => '<article class="val' + (i ? '' : ' on') + '" id="vp' + i + '" role="tabpanel" aria-labelledby="vt' + i + '"><div class="vpic"><img class="m" src="img/' + v[2] + '-p.webp" alt="" decoding="async"><video class="m mv" muted playsinline loop preload="metadata" aria-hidden="true"><source src="img/' + v[2] + '.mp4" type="video/mp4"></video></div><div class="vtx"><h3 class="U">' + v[0] + '</h3><p>' + v[1] + '</p></div></article>').join('');
+valsEl.innerHTML = V.map((v, i) => '<article class="val' + (i ? '' : ' on') + '" id="vp' + i + '" role="tabpanel" aria-labelledby="vt' + i + '"><div class="vpic"><img class="m" src="img/' + v[2] + '-p.webp" alt="" decoding="async"><video class="m mv" muted playsinline loop preload="none" aria-hidden="true"><source src="img/' + v[2] + '.mp4" type="video/mp4"></video></div><div class="vtx"><h3 class="U">' + v[0] + '</h3><p>' + v[1] + '</p></div></article>').join('');
 const tabs = [...tabsEl.querySelectorAll('[role=tab]')], panels = [...valsEl.children], kn = tabsEl.querySelector('.kn');
 let vi = 0, knAnim = null;
 // нож под активной вкладкой переезжает (только transform)
@@ -2340,10 +2340,13 @@ const vids = panels.map((p) => p.querySelector('video'));
 vids.forEach((v) => v.addEventListener('playing', () => v.classList.add('on'), { once: true }));
 // петли (до 0,4 МБ) скачиваем целиком заранее и играем из памяти: iPhone не ждёт сеть и не зависит от того,
 // как хостинг отдаёт mp4 кусками
+// качество роликов: на быстрой сети — 608×1080 из исходника (-hi), на медленной — лёгкие 480; если полное не скачалось за 8 с, берём лёгкое
+const fastNet = () => { const c = navigator.connection; if (!c) return true; if (c.saveData) return false; return !/2g|3g/.test(c.effectiveType || ''); };
+function grab(src, ms) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms); return fetch(src, { signal: ac.signal }).then((r) => { if (!r.ok) throw 0; return r.blob(); }).finally(() => clearTimeout(t)); }
 function fetchVid(v) {
  if (v.dataset.st) return; v.dataset.st = 'load';
- const src = v.querySelector('source').getAttribute('src');
- fetch(src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.dataset.st = 'ready'; v.load(); playVals(); })
+ const src = v.querySelector('source').getAttribute('src'), hi = src.replace('.mp4', '-hi.mp4');
+ (fastNet() ? grab(hi, 8000).catch(() => grab(src, 20000)) : grab(src, 20000)).then((b) => { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.dataset.st = 'ready'; v.load(); playVals(); })
   .catch(() => { v.dataset.st = 'ready'; v.preload = 'auto'; playVals(); });
 }
 let valsSeen = false;
@@ -3246,7 +3249,7 @@ const V = [
 ];
 const tabsEl = $('vtabs'), valsEl = $('vals');
 tabsEl.innerHTML = V.map((v, i) => '<button type="button" role="tab" id="vt' + i + '" aria-controls="vp' + i + '" aria-selected="' + (i === 0) + '" tabindex="' + (i ? -1 : 0) + '">' + v[0] + '</button>').join('') + h(KNIFE, L, 'kn');
-valsEl.innerHTML = V.map((v, i) => '<article class="val' + (i ? '' : ' on') + '" id="vp' + i + '" role="tabpanel" aria-labelledby="vt' + i + '"><div class="vpic"><img class="m" src="img/' + v[2] + '-p.webp" alt="" decoding="async"><video class="m mv" muted playsinline loop preload="metadata" aria-hidden="true"><source src="img/' + v[2] + '.mp4" type="video/mp4"></video></div><div class="vtx"><h3 class="U">' + v[0] + '</h3><p>' + v[1] + '</p></div></article>').join('');
+valsEl.innerHTML = V.map((v, i) => '<article class="val' + (i ? '' : ' on') + '" id="vp' + i + '" role="tabpanel" aria-labelledby="vt' + i + '"><div class="vpic"><img class="m" src="img/' + v[2] + '-p.webp" alt="" decoding="async"><video class="m mv" muted playsinline loop preload="none" aria-hidden="true"><source src="img/' + v[2] + '.mp4" type="video/mp4"></video></div><div class="vtx"><h3 class="U">' + v[0] + '</h3><p>' + v[1] + '</p></div></article>').join('');
 const tabs = [...tabsEl.querySelectorAll('[role=tab]')], panels = [...valsEl.children], kn = tabsEl.querySelector('.kn');
 let vi = 0, knAnim = null;
 // нож под активной вкладкой переезжает (только transform)
@@ -3278,10 +3281,13 @@ const vids = panels.map((p) => p.querySelector('video'));
 vids.forEach((v) => v.addEventListener('playing', () => v.classList.add('on'), { once: true }));
 // петли (до 0,4 МБ) скачиваем целиком заранее и играем из памяти: iPhone не ждёт сеть и не зависит от того,
 // как хостинг отдаёт mp4 кусками
+// качество роликов: на быстрой сети — 608×1080 из исходника (-hi), на медленной — лёгкие 480; если полное не скачалось за 8 с, берём лёгкое
+const fastNet = () => { const c = navigator.connection; if (!c) return true; if (c.saveData) return false; return !/2g|3g/.test(c.effectiveType || ''); };
+function grab(src, ms) { const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms); return fetch(src, { signal: ac.signal }).then((r) => { if (!r.ok) throw 0; return r.blob(); }).finally(() => clearTimeout(t)); }
 function fetchVid(v) {
  if (v.dataset.st) return; v.dataset.st = 'load';
- const src = v.querySelector('source').getAttribute('src');
- fetch(src).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.dataset.st = 'ready'; v.load(); playVals(); })
+ const src = v.querySelector('source').getAttribute('src'), hi = src.replace('.mp4', '-hi.mp4');
+ (fastNet() ? grab(hi, 8000).catch(() => grab(src, 20000)) : grab(src, 20000)).then((b) => { v.src = URL.createObjectURL(new Blob([b], { type: 'video/mp4' })); v.dataset.st = 'ready'; v.load(); playVals(); })
   .catch(() => { v.dataset.st = 'ready'; v.preload = 'auto'; playVals(); });
 }
 let valsSeen = false;
@@ -3762,11 +3768,22 @@ function fit() {
 addEventListener('resize', () => { fit(); pickVideo(); });
 
 // видео: горизонтальное (подача блюда) на компьютере, вертикальное (огонь в печи) на телефоне
-let vmode = '';
+// качество: на быстрой сети — полное (1920 / 608 по исходнику), на медленной или с экономией трафика — лёгкое;
+// если полное видео не стартовало за 4 с или застряло на 2,5 с, тихо переключаемся на лёгкое с того же места
+const fastNet = () => { const c = navigator.connection; if (!c) return true; if (c.saveData) return false; return !/2g|3g/.test(c.effectiveType || ''); };
+const HV = { mood: ['hero/mood-1920.mp4', 'hero/mood-1280.mp4'], fire: ['hero/fire-608.mp4', 'hero/fire-480.mp4'] };
+let vmode = '', vlo = false, vtimer = 0;
+function setVid(lo) {
+ vlo = lo; clearTimeout(vtimer); const t = vid.currentTime || 0;
+ vid.src = HV[vmode][lo ? 1 : 0]; if (t) vid.addEventListener('loadedmetadata', () => { vid.currentTime = t; }, { once: true });
+ if (!userPaused) vid.play().catch(() => {});
+ if (!lo) vtimer = setTimeout(() => { if (vid.readyState < 3) setVid(true); }, 4000);
+}
+vid.addEventListener('playing', () => clearTimeout(vtimer));
+vid.addEventListener('waiting', () => { if (!vlo) { clearTimeout(vtimer); vtimer = setTimeout(() => { if (vid.readyState < 3) setVid(true); }, 2500); } });
 function pickVideo() {
  const m = phone() ? 'fire' : 'mood'; if (m === vmode) return; vmode = m;
- vid.poster = 'hero/' + m + '-poster.webp'; vid.src = m === 'fire' ? 'hero/fire-480.mp4' : 'hero/mood-1280.mp4';
- vid.play().catch(() => {});
+ vid.poster = 'hero/' + m + '-poster.webp'; setVid(!fastNet());
 }
 let userPaused = false;
 $('hpause').addEventListener('click', (e) => {
