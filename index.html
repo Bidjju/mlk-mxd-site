@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MLK-MXD — пробная сборка всего сайта</title>
 <meta name="description" content="Пробная сборка одностраничника Brand Chef Marketing: все девять блоков подряд.">
@@ -320,7 +320,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stagewrap{position:absolute;left:624px;top:-160px;width:1656px;height:960px;overflow:hidden}
 .stage{position:absolute;left:36px;top:200px;width:720px;height:700px;transform-origin:0 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.drag{cursor:grabbing}
-.rail{position:absolute;left:0;width:2200px;height:1px;background:#E6B86A}
+/* рейка кончается там же, где линии-швы с вилкой: 1376px (поле 64px), на телефоне поле 24px задаёт JS */
+.rail{position:absolute;left:0;width:716px;height:1px;background:#E6B86A}
 .rail.a{top:40px;opacity:.75}.rail.b{top:45px;opacity:.3}
 .track{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
 /* рамка висит на двух параллельных подвесах: качается вбок, но всегда остаётся ровной, кольца не сходят с рельса */
@@ -735,7 +736,7 @@ svg.ic{display:block;fill:currentColor}
 /* ===== 05 — команда: вакансии чеками на рельсе ===== */
 .tm-h{position:absolute;left:64px;top:102px;width:1140px;margin:0;font-size:36px;line-height:1.14;letter-spacing:-1px}
 .railwrap{position:absolute;left:0;top:236px;width:1440px}
-.rail{position:absolute;left:0;right:0;top:12px}
+.rail{position:absolute;left:64px;right:64px;top:12px}
 .tks{position:relative;display:flex;gap:22px;padding:2px 64px 0;margin:0;list-style:none}
 .tk{position:relative;flex:0 0 200px;height:330px;transform-origin:50% 14px;will-change:transform}
 .tk-in{position:absolute;inset:0;will-change:transform}
@@ -773,7 +774,7 @@ svg.ic{display:block;fill:currentColor}
 .team .fr{position:absolute;left:12px;right:12px;height:0;border-top:1px solid rgba(230,184,106,.8);z-index:2;pointer-events:none}
 /* лица на уровне середины кадра; линия рвётся только там, где её пересекают голова (сверху) и кисть руки (снизу) */
 .team .fr.t{top:12px;-webkit-mask:linear-gradient(90deg,#000 0 302px,transparent 302px 404px,#000 404px);mask:linear-gradient(90deg,#000 0 302px,transparent 302px 404px,#000 404px)}
-.team .fr.b{bottom:12px;-webkit-mask:linear-gradient(90deg,#000 0 318px,transparent 318px 368px,#000 368px);mask:linear-gradient(90deg,#000 0 318px,transparent 318px 368px,#000 368px)}
+.team .fr.b{bottom:12px;-webkit-mask:linear-gradient(90deg,#000 0 318px,transparent 318px 406px,#000 406px);mask:linear-gradient(90deg,#000 0 318px,transparent 318px 406px,#000 406px)}
 
 
 /* подсказка свайпа: вилка влево, нож вправо (как в кейсах) */
@@ -819,8 +820,9 @@ textarea.fi{resize:none;height:64px;line-height:1.45}
 .send .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:40px;transition:opacity .2s}
 .send .knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:#E6B86A;display:grid;place-items:center;color:#2A1A10;will-change:transform;cursor:grab}
 .send .knob svg{width:36px;height:9px}
-/* дорожка за вилкой заливается целиком тёплым коричневым: полная пилюля едет вправо вместе с ручкой, форма не растягивается */
-.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#7A5230;transform:translateX(calc(62px - 100%));will-change:transform}
+/* дорожка за вилкой заливается песочным: полная пилюля едет вправо вместе с ручкой, форма не растягивается */
+.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#E6B86A;transform:translateX(calc(62px - 100%));will-change:transform;z-index:1}
+.send .knob{z-index:2}
 .done{padding:36px 0 10px}
 .done .stamp{display:inline-block;padding:10px 16px;border:2px solid #8C5F1E;color:#8C5F1E;font-size:22px;letter-spacing:-.4px;transform:rotate(-4deg)}
 .done p{margin:22px 0 0;font-size:16px;line-height:1.55;color:#4A3628}
@@ -990,7 +992,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ===== сцена: рейка раздачи, чеки на двух параллельных подвесах ===== */
 .cp{--w:320px;--L:84px;position:relative;height:770px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
 .cp.drag{cursor:grabbing}
-.rail{position:absolute;left:0;right:0;height:1px;background:#E6B86A;pointer-events:none}
+/* рейка с теми же краями, что линии-швы с вилкой: 4.444% на десктопе, 24px на телефоне */
+.rail{position:absolute;left:4.444%;right:4.444%;height:1px;background:#E6B86A;pointer-events:none}
+@media (max-width:999px){.rail{left:24px;right:24px}}
 .rail.a{top:20px;opacity:.8}.rail.b{top:25px;opacity:.35}
 .track{position:absolute;top:0;left:calc(50% - var(--w) / 2);width:var(--w);height:100%;will-change:transform}
 .lay{position:absolute;left:0;top:0;width:var(--w);height:100%;pointer-events:none}
@@ -1289,7 +1293,8 @@ textarea.fi{resize:none;height:60px;line-height:1.45}
 .send .knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:#E6B86A;display:grid;place-items:center;color:#2A1A10;will-change:transform;cursor:grab}
 .send .knob svg{width:36px;height:9px}
 /* дорожка за вилкой заливается целиком тёплым коричневым: полная пилюля едет вправо вместе с ручкой, форма не растягивается */
-.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#7A5230;transform:translateX(calc(62px - 100%));will-change:transform}
+.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#E6B86A;transform:translateX(calc(62px - 100%));will-change:transform;z-index:1}
+.send .knob{z-index:2}
 .done{padding:28px 0 10px}
 .done .stamp{display:inline-block;padding:10px 16px;border:2px solid #8C5F1E;color:#8C5F1E;font-size:22px;letter-spacing:-.4px;transform:rotate(-4deg)}
 .done p{margin:22px 0 0;font-size:16px;line-height:1.55;color:#4A3628}
@@ -1462,7 +1467,7 @@ svg.ic{display:block;fill:currentColor}
 /* ===== 05 — команда: вакансии чеками на рельсе ===== */
 .tm-h{position:absolute;left:64px;top:102px;width:1140px;margin:0;font-size:36px;line-height:1.14;letter-spacing:-1px}
 .railwrap{position:absolute;left:0;top:236px;width:1440px}
-.rail{position:absolute;left:0;right:0;top:12px}
+.rail{position:absolute;left:64px;right:64px;top:12px}
 .tks{position:relative;display:flex;gap:22px;padding:2px 64px 0;margin:0;list-style:none}
 .tk{position:relative;flex:0 0 200px;height:330px;transform-origin:50% 14px;will-change:transform}
 .tk-in{position:absolute;inset:0;will-change:transform}
@@ -1500,7 +1505,7 @@ svg.ic{display:block;fill:currentColor}
 .team .fr{position:absolute;left:12px;right:12px;height:0;border-top:1px solid rgba(230,184,106,.8);z-index:2;pointer-events:none}
 /* лица на уровне середины кадра; линия рвётся только там, где её пересекают голова (сверху) и кисть руки (снизу) */
 .team .fr.t{top:12px;-webkit-mask:linear-gradient(90deg,#000 0 302px,transparent 302px 404px,#000 404px);mask:linear-gradient(90deg,#000 0 302px,transparent 302px 404px,#000 404px)}
-.team .fr.b{bottom:12px;-webkit-mask:linear-gradient(90deg,#000 0 318px,transparent 318px 368px,#000 368px);mask:linear-gradient(90deg,#000 0 318px,transparent 318px 368px,#000 368px)}
+.team .fr.b{bottom:12px;-webkit-mask:linear-gradient(90deg,#000 0 318px,transparent 318px 406px,#000 406px);mask:linear-gradient(90deg,#000 0 318px,transparent 318px 406px,#000 406px)}
 
 
 /* подсказка свайпа: вилка влево, нож вправо (как в кейсах) */
@@ -1546,8 +1551,9 @@ textarea.fi{resize:none;height:64px;line-height:1.45}
 .send .lab{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:40px;transition:opacity .2s}
 .send .knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:#E6B86A;display:grid;place-items:center;color:#2A1A10;will-change:transform;cursor:grab}
 .send .knob svg{width:36px;height:9px}
-/* дорожка за вилкой заливается целиком тёплым коричневым: полная пилюля едет вправо вместе с ручкой, форма не растягивается */
-.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#7A5230;transform:translateX(calc(62px - 100%));will-change:transform}
+/* дорожка за вилкой заливается песочным: полная пилюля едет вправо вместе с ручкой, форма не растягивается */
+.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#E6B86A;transform:translateX(calc(62px - 100%));will-change:transform;z-index:1}
+.send .knob{z-index:2}
 .done{padding:36px 0 10px}
 .done .stamp{display:inline-block;padding:10px 16px;border:2px solid #8C5F1E;color:#8C5F1E;font-size:22px;letter-spacing:-.4px;transform:rotate(-4deg)}
 .done p{margin:22px 0 0;font-size:16px;line-height:1.55;color:#4A3628}
@@ -1758,7 +1764,8 @@ textarea.fi{resize:none;height:60px;line-height:1.45}
 .send .knob{position:absolute;left:5px;top:5px;width:52px;height:52px;border-radius:50%;background:#E6B86A;display:grid;place-items:center;color:#2A1A10;will-change:transform;cursor:grab}
 .send .knob svg{width:36px;height:9px}
 /* дорожка за вилкой заливается целиком тёплым коричневым: полная пилюля едет вправо вместе с ручкой, форма не растягивается */
-.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#7A5230;transform:translateX(calc(62px - 100%));will-change:transform}
+.send .trail{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:31px;background:#E6B86A;transform:translateX(calc(62px - 100%));will-change:transform;z-index:1}
+.send .knob{z-index:2}
 .done{padding:28px 0 10px}
 .done .stamp{display:inline-block;padding:10px 16px;border:2px solid #8C5F1E;color:#8C5F1E;font-size:22px;letter-spacing:-.4px;transform:rotate(-4deg)}
 .done p{margin:22px 0 0;font-size:16px;line-height:1.55;color:#4A3628}
@@ -1906,8 +1913,8 @@ let x = 0, v = 0, th = 0, w = 0, acc = 0, drag = null, anim = null, raf = 0;
 const fitBox = (sc, el, a = 0, z = 0) => { const W = sc.clientWidth || innerWidth, s = W / 1440; sc.style.height = ((900 - a - z) * s).toFixed(1) + 'px'; el.style.transform = 'translate(0,' + (-a * s).toFixed(1) + 'px) scale(' + s + ')'; return s; };
 function fit() {
  const mobile = innerWidth < 1000;
- if (mobile) { sec.style.transform = ''; scaler.style.height = ''; k = wrap.clientWidth / 720; stage.style.transform = 'scale(' + k + ')'; }
- else { k = fitBox(scaler, sec, 30, 30); stage.style.transform = ''; }
+ if (mobile) { sec.style.transform = ''; scaler.style.height = ''; k = wrap.clientWidth / 720; stage.style.transform = 'scale(' + k + ')'; stage.querySelectorAll('.rail').forEach((r) => { r.style.left = (24 / k).toFixed(2) + 'px'; r.style.width = (720 - 48 / k).toFixed(2) + 'px'; }); }
+ else { k = fitBox(scaler, sec, 30, 30); stage.style.transform = ''; stage.querySelectorAll('.rail').forEach((r) => { r.style.left = ''; r.style.width = ''; }); }
 }
 addEventListener('resize', fit);
 
@@ -2646,7 +2653,7 @@ function submit() {
 const send = $('send'), knob = $('knob'), trail = $('trail'), lab = $('sendLab');
 let sw = null, kx = 0;
 const maxX = () => send.clientWidth - 62;
-function place(x) { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)'; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); }
+function place(x) { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = x > 0 ? 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)' : ''; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); }
 function resetKnob(now) {
  if (now || still) { place(0); return; }
  const x0 = kx, t0 = performance.now();
@@ -3114,7 +3121,7 @@ const valid = () => {
 const send = form.querySelector('.send'), knob = send.querySelector('.knob'), trail = send.querySelector('.trail'), lab = send.querySelector('.lab');
 let sw = null, kx = 0;
 const maxX = () => send.clientWidth - 62;
-const place = (x) => { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)'; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); };
+const place = (x) => { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = x > 0 ? 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)' : ''; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); };
 const resetKnob = (now) => {
  if (now) { place(0); return; }
  const x0 = kx, t0 = performance.now();
@@ -3584,7 +3591,7 @@ function submit() {
 const send = $('send'), knob = $('knob'), trail = $('trail'), lab = $('sendLab');
 let sw = null, kx = 0;
 const maxX = () => send.clientWidth - 62;
-function place(x) { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)'; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); }
+function place(x) { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = x > 0 ? 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)' : ''; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); }
 function resetKnob(now) {
  if (now || still) { place(0); return; }
  const x0 = kx, t0 = performance.now();
@@ -3650,7 +3657,7 @@ const valid = () => {
 const send = form.querySelector('.send'), knob = send.querySelector('.knob'), trail = send.querySelector('.trail'), lab = send.querySelector('.lab');
 let sw = null, kx = 0;
 const maxX = () => send.clientWidth - 62;
-const place = (x) => { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)'; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); };
+const place = (x) => { kx = x; knob.style.transform = 'translateX(' + x + 'px)'; trail.style.transform = x > 0 ? 'translateX(' + (x + 62 - send.clientWidth).toFixed(1) + 'px)' : ''; lab.style.opacity = Math.max(0, 1 - x / (maxX() * .5)); };
 const resetKnob = (now) => {
  if (now) { place(0); return; }
  const x0 = kx, t0 = performance.now();
@@ -3797,6 +3804,30 @@ function goTo(id) {
 }
 // колесо или палец прерывают переезд
 ['wheel', 'touchstart', 'keydown'].forEach((ev) => addEventListener(ev, () => cancelAnimationFrame(glide), { passive: true }));
+// колесо мыши: щелчок колеса даёт рывок на 100 px, поэтому доводим прокрутку плавно (тачпад и телефон остаются нативными)
+{
+ let tgt = scrollY, cur = scrollY, raf = 0, last = 0;
+ const nested = (e) => { for (const n of e.composedPath()) { if (!(n instanceof Element)) continue; if (n === document.body || n === document.documentElement) break; const o = getComputedStyle(n).overflowY; if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) return true; } return false; };
+ const step = (t) => {
+  const dt = Math.min(48, t - (last || t)); last = t;
+  if (Math.abs(scrollY - cur) > 2) { raf = 0; last = 0; return; } // кто-то другой двинул страницу — отдаём управление
+  cur += (tgt - cur) * (1 - Math.pow(1 - .16, dt / 16.7));
+  if (Math.abs(tgt - cur) < .5) cur = tgt;
+  scrollTo(0, cur);
+  if (cur !== tgt && Math.abs(tgt - cur) >= .5) raf = requestAnimationFrame(step); else { raf = 0; last = 0; }
+ };
+ addEventListener('wheel', (e) => {
+  if (e.ctrlKey || e.shiftKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  const notch = e.deltaMode === 1 || (e.wheelDeltaY && e.wheelDeltaY % 120 === 0 && Math.abs(e.deltaY) >= 50);
+  if (!notch) return;
+  if (getComputedStyle(document.documentElement).overflowY === 'hidden' || getComputedStyle(document.body).overflowY === 'hidden' || nested(e)) return;
+  e.preventDefault();
+  if (!raf) { cur = scrollY; tgt = scrollY; }
+  const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+  tgt = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, tgt + dy));
+  if (!raf) raf = requestAnimationFrame(step);
+ }, { passive: false });
+}
 // ссылки «#…» работают и изнутри блоков (их разметка спрятана в shadow root)
 document.addEventListener('click', (e) => {
  const a = e.composedPath().find((n) => n.tagName === 'A' && (n.getAttribute('href') || '').startsWith('#'));
