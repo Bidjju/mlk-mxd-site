@@ -26,7 +26,7 @@
 @font-face{font-family:'Onest';font-weight:500;font-display:swap;src:url(fonts/onest-500.woff2) format('woff2')}
 @font-face{font-family:'Onest';font-weight:600;font-display:swap;src:url(fonts/onest-600.woff2) format('woff2')}
 @font-face{font-family:'Montserrat';font-weight:500 800;font-display:swap;src:url(fonts/montserrat.woff2) format('woff2')}
-html,body{margin:0;background:#140D08;color:#FCF3E6;font-family:'Onest',sans-serif;-webkit-text-size-adjust:100%}
+html,body{margin:0;background:#140D08;color:#FCF3E6;font-family:'Onest',sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html.mn-lock,html.fm-lock,html.mn-lock body,html.fm-lock body{overflow:hidden}
 .blk{display:block}
 /* латунный шов между блоками: двойная линия чертится по ходу прокрутки, по ней проезжает вилка и ложится в конце */
@@ -1213,7 +1213,7 @@ a{color:inherit}
  .tk li i{display:none}
 }
 .tk :focus-visible{outline-color:#7A5230}
-.dir .wrap{padding-bottom:0}.tk{-webkit-mask:none;mask:none;padding-bottom:24px}:host(.torn) .tk{-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}</style>
+.dir .wrap{padding-bottom:0}.tk{-webkit-mask:none;mask:none;padding-bottom:24px}:host(.torn) .tk{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%278%27%3E%3Cpath d=%27M0 0H16L8 8Z%27/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2716%27 height=%278%27%3E%3Cpath d=%27M0 0H16L8 8Z%27/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat}</style>
 
 <section class="dir" aria-labelledby="d-h"><div class="wrap">
  <div class="head">
@@ -1260,10 +1260,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slot i{position:absolute;left:50%;top:5px;width:620px;height:4px;margin-left:-310px;background:#000;border-radius:2px;box-shadow:0 0 8px 2px rgba(0,0,0,.8)}
 .feed{position:absolute;left:0;right:0;top:47px;bottom:0;overflow:hidden}
 .sheet{position:absolute;left:50%;top:0;width:576px;margin-left:-288px;height:770px;display:flex;flex-direction:column;background:#F4E7D4;color:#2A1A10;transform-origin:50% 0;will-change:transform;
- -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000,#000) top/100% 50% no-repeat;
- mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000,#000) top/100% 50% no-repeat}
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat}
 /* после отрыва верх тоже зубчатый, а в щели остаётся корешок */
-.sc.torn .sheet{-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
+.sc.torn .sheet{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8H16L8 0Z'/%3E%3C/svg%3E") 50% 0/16px 8px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 7px/100% calc(100% - 14px) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8H16L8 0Z'/%3E%3C/svg%3E") 50% 0/16px 8px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 7px/100% calc(100% - 14px) no-repeat}
 .stub{position:absolute;left:50%;top:0;width:576px;margin-left:-288px;height:12px;background:#F4E7D4;opacity:0;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 100% repeat-x}
 .sc.torn .stub{opacity:1}
 .sh-hd{position:relative;padding:34px 40px 18px}
@@ -1731,10 +1731,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .slot i{position:absolute;left:50%;top:5px;width:620px;height:4px;margin-left:-310px;background:#000;border-radius:2px;box-shadow:0 0 8px 2px rgba(0,0,0,.8)}
 .feed{position:absolute;left:0;right:0;top:47px;bottom:0;overflow:hidden}
 .sheet{position:absolute;left:50%;top:0;width:576px;margin-left:-288px;height:770px;display:flex;flex-direction:column;background:#F4E7D4;color:#2A1A10;transform-origin:50% 0;will-change:transform;
- -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000,#000) top/100% 50% no-repeat;
- mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000,#000) top/100% 50% no-repeat}
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 7px) no-repeat}
 /* после отрыва верх тоже зубчатый, а в щели остаётся корешок */
-.sc.torn .sheet{-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/16px 51% repeat-x,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x}
+.sc.torn .sheet{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8H16L8 0Z'/%3E%3C/svg%3E") 50% 0/16px 8px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 7px/100% calc(100% - 14px) no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 8H16L8 0Z'/%3E%3C/svg%3E") 50% 0/16px 8px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8'%3E%3Cpath d='M0 0H16L8 8Z'/%3E%3C/svg%3E") 50% 100%/16px 8px repeat-x,linear-gradient(#000,#000) 0 7px/100% calc(100% - 14px) no-repeat}
 .stub{position:absolute;left:50%;top:0;width:576px;margin-left:-288px;height:12px;background:#F4E7D4;opacity:0;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 100% repeat-x;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 100% repeat-x}
 .sc.torn .stub{opacity:1}
 .sh-hd{position:relative;padding:34px 40px 18px}
@@ -2770,10 +2770,14 @@ function play() {
  anim = { P, list };
  list[1].onfinish = () => { if (anim && anim.list === list) anim = null; };
 }
+// быстрый свайп со звуком подвисал: каждый жест запускал декодер и звук нового ролика, пока шесть роликов ещё качались.
+// Теперь старый ролик сразу глушится и встаёт, а новый стартует, только когда лента задержалась на нём 150 мс
+// (таймер короче секунды сохраняет жест на iPhone, так что звук разрешён). Качаются только фокус и соседи.
+let mediaT = 0;
 function paint() {
  const f = mod(tab, N); tks.forEach((t, i) => t.classList.toggle('f', i === f));
- applySound();
- if (vis) playAll();
+ vids.forEach((v, i) => { if (i !== f) { v.muted = true; if (!v.paused) v.pause(); } });
+ clearTimeout(mediaT); mediaT = setTimeout(() => { if (vis) playAll(); }, 150);
 }
 function setTab(i) { if (i !== tab) { tab = i; paint(); } play(); }
 
@@ -2784,7 +2788,14 @@ function setSound(on) {
  applySound();
  if (on) { const fv = vids[mod(tab, N)], p = fv.play(); if (p) p.catch(() => { setSound(false); fv.play().catch(() => {}); }); }
 }
-function playAll() { const f = mod(tab, N); vids.forEach((v, i) => { if (i === f) { const p = v.play(); if (p) p.catch(() => {}); } else if (!v.paused) v.pause(); }); }
+function playAll() {
+ const f = mod(tab, N);
+ [f - 1, f, f + 1].forEach((k) => { const n = vids[mod(k, N)]; if (n.preload !== 'auto') n.preload = 'auto'; });
+ vids.forEach((v, i) => {
+  if (i === f) { v.muted = !sound; const p = v.play(); if (p) p.catch(() => { if (!v.muted) { setSound(false); v.play().catch(() => {}); } }); }
+  else { v.muted = true; if (!v.paused) v.pause(); }
+ });
+}
 let intro = !still;
 new IntersectionObserver((es) => { vis = es[0].isIntersecting; if (vis && intro) { intro = false; x = -tab * STEP + STEP * .9; v = 0; draw(); layout(-x / STEP); play(); } if (vis) playAll(); else { vids.forEach((v) => v.pause()); if (sound) setSound(false); } }, { threshold: .15 }).observe(stage);
 
@@ -3176,10 +3187,14 @@ function fit() {
 // ===== печать: прокрутка выталкивает чек из щели; дошёл до конца — отрывается по перфорации и качается =====
 // лист сдвигается почти так же быстро, как уходит страница, — кажется, что бумага выходит из щели, а не едет вместе со страницей
 let torn = false, queued = false, userScrolled = false;
+// заявку ещё не трогали: поля пустые, ничего не выбрано, фокус не внутри, не отправлена
+const pristine = () => !form.hidden && !name.value.trim() && !tel.value.replace(/\D/g, '').replace(/^7/, '') && !form.querySelector('.chips input:checked') && !sheet.contains(sheet.getRootNode().activeElement);
 function tick() {
  queued = false;
- if (torn || !live) return;
- if (joinTk) { if (userScrolled && sc.getBoundingClientRect().top < innerHeight * .4) tear(); return; } // до первой прокрутки раскладка блоков ещё плывёт — не отрываем // заявка поднялась выше 40 % экрана — отрываем
+ if (!live) return;
+ // в склейке с заказом: поднялась выше 40 % экрана — отрываем; ушла обратно ниже 70 %, а бланк пустой — сшиваем обратно
+ if (joinTk) { const t = sc.getBoundingClientRect().top; if (!torn) { if (userScrolled && t < innerHeight * .4) tear(); } else if (t > innerHeight * .7 && pristine()) mend(); return; } // до первой прокрутки раскладка блоков ещё плывёт — не отрываем
+ if (torn) return;
  const top = sc.getBoundingClientRect().top;          // экранные px
  const start = innerHeight * .78;                      // щель на 78 % высоты экрана — начинаем печать
  const span = SH * S * .92;                            // столько экранной прокрутки уходит на весь лист
@@ -3199,7 +3214,14 @@ sc.classList.add('torn'); if (tkHost) tkHost.classList.add('torn');
  const fr = k.map((a, i) => ({ transform: 'translate3d(0,' + (DROP * Math.min(1, i / 1.4)).toFixed(1) + 'px,0) rotate(' + a + 'deg)', offset: i / n }));
  sheet.animate(fr, { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
  shadow.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate3d(0,' + DROP + 'px,0)', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
- removeEventListener('scroll', onScroll);
+ if (!joinTk) removeEventListener('scroll', onScroll);
+}
+function mend() {
+ if (!torn) return; torn = false;
+ const cur = getComputedStyle(sheet).transform;
+ sheet.getAnimations().forEach((a) => a.cancel()); shadow.getAnimations().forEach((a) => a.cancel());
+ const a = sheet.animate([{ transform: cur === 'none' ? 'translate3d(0,0,0)' : cur }, { transform: 'translate3d(0,0,0)' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.4,1)' });
+ a.onfinish = () => { if (!torn) { sc.classList.remove('torn'); if (tkHost) tkHost.classList.remove('torn'); } };
 }
 const onScroll = () => { userScrolled = true; if (!queued) { queued = true; requestAnimationFrame(tick); } };
 addEventListener('scroll', onScroll, { passive: true });
@@ -3715,10 +3737,14 @@ function fit() {
 // ===== печать: прокрутка выталкивает чек из щели; дошёл до конца — отрывается по перфорации и качается =====
 // лист сдвигается почти так же быстро, как уходит страница, — кажется, что бумага выходит из щели, а не едет вместе со страницей
 let torn = false, queued = false, userScrolled = false;
+// заявку ещё не трогали: поля пустые, ничего не выбрано, фокус не внутри, не отправлена
+const pristine = () => !form.hidden && !name.value.trim() && !tel.value.replace(/\D/g, '').replace(/^7/, '') && !form.querySelector('.chips input:checked') && !sheet.contains(sheet.getRootNode().activeElement);
 function tick() {
  queued = false;
- if (torn || !live) return;
- if (joinTk) { if (userScrolled && sc.getBoundingClientRect().top < innerHeight * .4) tear(); return; } // до первой прокрутки раскладка блоков ещё плывёт — не отрываем // заявка поднялась выше 40 % экрана — отрываем
+ if (!live) return;
+ // в склейке с заказом: поднялась выше 40 % экрана — отрываем; ушла обратно ниже 70 %, а бланк пустой — сшиваем обратно
+ if (joinTk) { const t = sc.getBoundingClientRect().top; if (!torn) { if (userScrolled && t < innerHeight * .4) tear(); } else if (t > innerHeight * .7 && pristine()) mend(); return; } // до первой прокрутки раскладка блоков ещё плывёт — не отрываем
+ if (torn) return;
  const top = sc.getBoundingClientRect().top;          // экранные px
  const start = innerHeight * .78;                      // щель на 78 % высоты экрана — начинаем печать
  const span = SH * S * .92;                            // столько экранной прокрутки уходит на весь лист
@@ -3738,7 +3764,14 @@ sc.classList.add('torn'); if (tkHost) tkHost.classList.add('torn');
  const fr = k.map((a, i) => ({ transform: 'translate3d(0,' + (DROP * Math.min(1, i / 1.4)).toFixed(1) + 'px,0) rotate(' + a + 'deg)', offset: i / n }));
  sheet.animate(fr, { duration: 1500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
  shadow.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate3d(0,' + DROP + 'px,0)', opacity: 1 }], { duration: 500, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' });
- removeEventListener('scroll', onScroll);
+ if (!joinTk) removeEventListener('scroll', onScroll);
+}
+function mend() {
+ if (!torn) return; torn = false;
+ const cur = getComputedStyle(sheet).transform;
+ sheet.getAnimations().forEach((a) => a.cancel()); shadow.getAnimations().forEach((a) => a.cancel());
+ const a = sheet.animate([{ transform: cur === 'none' ? 'translate3d(0,0,0)' : cur }, { transform: 'translate3d(0,0,0)' }], { duration: 480, easing: 'cubic-bezier(.3,.7,.4,1)' });
+ a.onfinish = () => { if (!torn) { sc.classList.remove('torn'); if (tkHost) tkHost.classList.remove('torn'); } };
 }
 const onScroll = () => { userScrolled = true; if (!queued) { queued = true; requestAnimationFrame(tick); } };
 addEventListener('scroll', onScroll, { passive: true });
