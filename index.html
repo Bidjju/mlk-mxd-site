@@ -31,9 +31,9 @@ html.mn-lock,html.fm-lock,html.mn-lock body,html.fm-lock body{overflow:hidden}
 .blk{display:block}
 /* латунный шов между блоками: двойная линия чертится по ходу прокрутки, по ней проезжает вилка и ложится в конце */
 .seam{position:relative;height:calc(100vw * 56 / 1440);background:#140D08}
-.seam .ln{position:absolute;left:4.444%;right:4.444%;top:50%;height:calc(100vw * 5 / 1440);margin-top:calc(100vw * -2.5 / 1440);box-sizing:border-box;border-top:1px solid #E6B86A;border-bottom:1px solid #A57B3C;transform-origin:0 50%;transform:scaleX(0)}
+.seam .ln{position:absolute;left:0;right:0;top:50%;height:calc(100vw * 5 / 1440);margin-top:calc(100vw * -2.5 / 1440);box-sizing:border-box;border-top:1px solid #E6B86A;border-bottom:1px solid #A57B3C;transform-origin:0 50%;transform:scaleX(0)}
 .seam .sf{position:absolute;left:4.444%;top:50%;width:calc(100vw * 56 / 1440);height:calc(100vw * 14 / 1440);margin-top:calc(100vw * -7 / 1440);opacity:0;transition:opacity .3s}
-@media (max-width:999px){.seam{height:40px}.seam .ln{left:24px;right:24px;height:5px;margin-top:-2.5px}.seam .sf{left:24px;width:48px;height:12px;margin-top:-6px}}
+@media (max-width:999px){.seam{height:40px}.seam .ln{left:0;right:0;height:5px;margin-top:-2.5px}.seam .sf{left:24px;width:48px;height:12px;margin-top:-6px}}
 </style>
 </head>
 <body>
@@ -289,9 +289,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sec{position:relative;width:1440px;height:900px;transform-origin:0 0;overflow:hidden}
 .head{position:absolute;left:64px;top:86px;display:flex;gap:40px;align-items:center}
 /* рельс раздачи идёт через весь блок: от упора слева до края экрана; вкладки «Шеф / Команда» висят на нём, как рамки справа */
-.rail0{position:absolute;left:64px;width:596px;height:1px;background:#E6B86A}
+.rail0{position:absolute;left:0;width:660px;height:1px;background:#E6B86A}
 .rail0.a{top:80px;opacity:.75}.rail0.b{top:85px;opacity:.3}
-.rstop{position:absolute;left:58px;top:74px;width:7px;height:18px;border-radius:2px;background:linear-gradient(90deg,#F0CE8E,#B98A44);box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.rstop{display:none;position:absolute;left:58px;top:74px;width:7px;height:18px;border-radius:2px;background:linear-gradient(90deg,#F0CE8E,#B98A44);box-shadow:0 2px 4px rgba(0,0,0,.4)}
 .kicker{font-size:13px;font-weight:600;letter-spacing:.6px;color:#CFC1AC}
 .tabs{position:relative;display:flex;padding:4px 0;border-bottom:1px solid rgba(230,184,106,.6)}
 .tabs::before,.tabs::after{content:"";position:absolute;top:-9px;width:10px;height:13px;border-radius:2px;background:linear-gradient(180deg,#F0CE8E,#B98A44);box-shadow:0 2px 4px rgba(0,0,0,.4)}
@@ -320,8 +320,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .stagewrap{position:absolute;left:624px;top:-160px;width:1656px;height:960px;overflow:hidden}
 .stage{position:absolute;left:36px;top:200px;width:720px;height:700px;transform-origin:0 0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.drag{cursor:grabbing}
-/* рейка кончается там же, где линии-швы с вилкой: 1376px (поле 64px), на телефоне поле 24px задаёт JS */
-.rail{position:absolute;left:0;width:716px;height:1px;background:#E6B86A}
+/* рейка во всю ширину, как линии-швы с вилкой */
+.rail{position:absolute;left:0;width:2200px;height:1px;background:#E6B86A}
 .rail.a{top:40px;opacity:.75}.rail.b{top:45px;opacity:.3}
 .track{position:absolute;left:0;top:0;width:100%;height:100%;will-change:transform}
 /* рамка висит на двух параллельных подвесах: качается вбок, но всегда остаётся ровной, кольца не сходят с рельса */
@@ -736,7 +736,7 @@ svg.ic{display:block;fill:currentColor}
 /* ===== 05 — команда: вакансии чеками на рельсе ===== */
 .tm-h{position:absolute;left:64px;top:102px;width:1140px;margin:0;font-size:36px;line-height:1.14;letter-spacing:-1px}
 .railwrap{position:absolute;left:0;top:236px;width:1440px}
-.rail{position:absolute;left:64px;right:64px;top:12px}
+.rail{position:absolute;left:0;right:0;top:12px}
 .tks{position:relative;display:flex;gap:22px;padding:2px 64px 0;margin:0;list-style:none}
 .tk{position:relative;flex:0 0 200px;height:330px;transform-origin:50% 14px;will-change:transform}
 .tk-in{position:absolute;inset:0;will-change:transform}
@@ -873,7 +873,7 @@ html.fm-lock,html.fm-lock body{overflow:hidden}
 
  .tm-h{width:auto;margin-top:22px;font-size:24px;letter-spacing:-.6px}
  .railwrap{position:relative;width:auto;margin:26px -24px 0}
- .rail{left:24px;right:24px}
+ .rail{left:0;right:0}
  .tks{gap:12px;padding:2px 0 8px 24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:24px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
  .tks::-webkit-scrollbar{display:none}
  .tks::after{content:"";flex:0 0 12px}
@@ -992,9 +992,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ===== сцена: рейка раздачи, чеки на двух параллельных подвесах ===== */
 .cp{--w:320px;--L:84px;position:relative;height:770px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
 .cp.drag{cursor:grabbing}
-/* рейка с теми же краями, что линии-швы с вилкой: 4.444% на десктопе, 24px на телефоне */
-.rail{position:absolute;left:4.444%;right:4.444%;height:1px;background:#E6B86A;pointer-events:none}
-@media (max-width:999px){.rail{left:24px;right:24px}}
+/* рейка во всю ширину, как линии-швы с вилкой */
+.rail{position:absolute;left:0;right:0;height:1px;background:#E6B86A;pointer-events:none}
 .rail.a{top:20px;opacity:.8}.rail.b{top:25px;opacity:.35}
 .track{position:absolute;top:0;left:calc(50% - var(--w) / 2);width:var(--w);height:100%;will-change:transform}
 .lay{position:absolute;left:0;top:0;width:var(--w);height:100%;pointer-events:none}
@@ -1467,7 +1466,7 @@ svg.ic{display:block;fill:currentColor}
 /* ===== 05 — команда: вакансии чеками на рельсе ===== */
 .tm-h{position:absolute;left:64px;top:102px;width:1140px;margin:0;font-size:36px;line-height:1.14;letter-spacing:-1px}
 .railwrap{position:absolute;left:0;top:236px;width:1440px}
-.rail{position:absolute;left:64px;right:64px;top:12px}
+.rail{position:absolute;left:0;right:0;top:12px}
 .tks{position:relative;display:flex;gap:22px;padding:2px 64px 0;margin:0;list-style:none}
 .tk{position:relative;flex:0 0 200px;height:330px;transform-origin:50% 14px;will-change:transform}
 .tk-in{position:absolute;inset:0;will-change:transform}
@@ -1604,7 +1603,7 @@ html.fm-lock,html.fm-lock body{overflow:hidden}
 
  .tm-h{width:auto;margin-top:22px;font-size:24px;letter-spacing:-.6px}
  .railwrap{position:relative;width:auto;margin:26px -24px 0}
- .rail{left:24px;right:24px}
+ .rail{left:0;right:0}
  .tks{gap:12px;padding:2px 0 8px 24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:24px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
  .tks::-webkit-scrollbar{display:none}
  .tks::after{content:"";flex:0 0 12px}
@@ -1913,8 +1912,8 @@ let x = 0, v = 0, th = 0, w = 0, acc = 0, drag = null, anim = null, raf = 0;
 const fitBox = (sc, el, a = 0, z = 0) => { const W = sc.clientWidth || innerWidth, s = W / 1440; sc.style.height = ((900 - a - z) * s).toFixed(1) + 'px'; el.style.transform = 'translate(0,' + (-a * s).toFixed(1) + 'px) scale(' + s + ')'; return s; };
 function fit() {
  const mobile = innerWidth < 1000;
- if (mobile) { sec.style.transform = ''; scaler.style.height = ''; k = wrap.clientWidth / 720; stage.style.transform = 'scale(' + k + ')'; stage.querySelectorAll('.rail').forEach((r) => { r.style.left = (24 / k).toFixed(2) + 'px'; r.style.width = (720 - 48 / k).toFixed(2) + 'px'; }); }
- else { k = fitBox(scaler, sec, 30, 30); stage.style.transform = ''; stage.querySelectorAll('.rail').forEach((r) => { r.style.left = ''; r.style.width = ''; }); }
+ if (mobile) { sec.style.transform = ''; scaler.style.height = ''; k = wrap.clientWidth / 720; stage.style.transform = 'scale(' + k + ')'; }
+ else { k = fitBox(scaler, sec, 30, 30); stage.style.transform = ''; }
 }
 addEventListener('resize', fit);
 
@@ -3858,7 +3857,7 @@ function seamFrame() {
   const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .5))), e = 1 - Math.pow(1 - p, 3);
   ln.style.transform = 'scaleX(' + e.toFixed(4) + ')';
   sf.style.opacity = p > .01 ? 1 : 0;
-  sf.style.transform = 'translateX(' + (e * Math.max(0, ln.offsetWidth - sf.getBoundingClientRect().width)).toFixed(1) + 'px)';
+  sf.style.transform = 'translateX(' + (e * Math.max(0, ln.offsetWidth - 2 * sf.offsetLeft - sf.getBoundingClientRect().width)).toFixed(1) + 'px)';
  });
 }
 // картинки блоков: после загрузки страницы тянем все сразу, чтобы при переезде к блоку они уже были чёткими
