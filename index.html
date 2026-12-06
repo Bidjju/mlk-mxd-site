@@ -32,8 +32,8 @@ html.mn-lock,html.fm-lock,html.mn-lock body,html.fm-lock body{overflow:hidden}
 /* латунный шов между блоками: двойная линия чертится по ходу прокрутки, по ней проезжает вилка и ложится в конце */
 .seam{position:relative;height:calc(100vw * 56 / 1440);background:#140D08}
 .seam .ln{position:absolute;left:0;right:0;top:50%;height:calc(100vw * 5 / 1440);margin-top:calc(100vw * -2.5 / 1440);box-sizing:border-box;border-top:1px solid #E6B86A;border-bottom:1px solid #A57B3C;transform-origin:0 50%;transform:scaleX(0)}
-.seam .sf{position:absolute;left:4.444%;top:50%;width:calc(100vw * 56 / 1440);height:calc(100vw * 14 / 1440);margin-top:calc(100vw * -7 / 1440);opacity:0;transition:opacity .3s}
-@media (max-width:999px){.seam{height:40px}.seam .ln{left:0;right:0;height:5px;margin-top:-2.5px}.seam .sf{left:24px;width:48px;height:12px;margin-top:-6px}}
+.seam .sf{position:absolute;left:0;top:50%;width:calc(100vw * 56 / 1440);height:calc(100vw * 14 / 1440);margin-top:calc(100vw * -7 / 1440);opacity:0;transition:opacity .3s}
+@media (max-width:999px){.seam{height:40px}.seam .ln{left:0;right:0;height:5px;margin-top:-2.5px}.seam .sf{left:0;width:48px;height:12px;margin-top:-6px}}
 </style>
 </head>
 <body>
@@ -3857,7 +3857,8 @@ function seamFrame() {
   const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .5))), e = 1 - Math.pow(1 - p, 3);
   ln.style.transform = 'scaleX(' + e.toFixed(4) + ')';
   sf.style.opacity = p > .01 ? 1 : 0;
-  sf.style.transform = 'translateX(' + (e * Math.max(0, ln.offsetWidth - 2 * sf.offsetLeft - sf.getBoundingClientRect().width)).toFixed(1) + 'px)';
+  const lw = ln.offsetWidth, fw = sf.getBoundingClientRect().width; // вилка идёт кончиком по концу линии: от левого края страницы до правого
+  sf.style.transform = 'translateX(' + Math.max(0, Math.min(lw - fw, e * lw - fw)).toFixed(1) + 'px)';
  });
 }
 // картинки блоков: после загрузки страницы тянем все сразу, чтобы при переезде к блоку они уже были чёткими
