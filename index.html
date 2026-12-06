@@ -3939,7 +3939,22 @@ function toast(t, sub) {
  el.innerHTML = t + (sub ? '<small>' + sub + '</small>' : ''); requestAnimationFrame(() => el.classList.add('on'));
  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2600);
 }
-const WA_LEAD = 'https://wa.me/77071222291?text=' + encodeURIComponent('Здравствуйте! Хочу оставить заявку: консультация и разбор нашего заведения.');
+const WA_PHONE = '77071222291', WA_TEXT = encodeURIComponent('Здравствуйте! Хочу оставить заявку: консультация и разбор нашего заведения.');
+const WA_LEAD = 'https://wa.me/' + WA_PHONE + '?text=' + WA_TEXT;
+// WhatsApp открываем прямо в жесте, без таймера (иначе браузер считает это всплывающим окном и тормозит или блокирует).
+// На телефоне — сразу приложение: на Android через intent (нет приложения — сам уйдёт на wa.me), на iPhone через whatsapp://
+// (программный переход на wa.me iPhone не отдаёт приложению и грузит медленную веб-страницу); не открылось за 2,5 с — wa.me.
+function openWA() {
+ const ua = navigator.userAgent, android = /Android/i.test(ua), ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+ if (android) { location.href = 'intent://send?phone=' + WA_PHONE + '&text=' + WA_TEXT + '#Intent;scheme=whatsapp;package=com.whatsapp;S.browser_fallback_url=' + encodeURIComponent(WA_LEAD) + ';end'; return; }
+ if (ios) {
+  const t = setTimeout(() => { if (document.visibilityState === 'visible') location.href = WA_LEAD; }, 2500);
+  const stop = () => clearTimeout(t);
+  addEventListener('pagehide', stop, { once: true }); addEventListener('blur', stop, { once: true }); document.addEventListener('visibilitychange', stop, { once: true });
+  location.href = 'whatsapp://send?phone=' + WA_PHONE + '&text=' + WA_TEXT; return;
+ }
+ const w = window.open(WA_LEAD, '_blank'); if (w) w.opener = null; else location.href = WA_LEAD;
+}
 // свайп заявки: вилку тянут вправо; на 80 % пути — заявка «принята», через 2,6 с всё на месте
 document.querySelectorAll('[data-sw]').forEach((sw) => {
  const th = sw.querySelector('.th'), lab = sw.querySelector('.lab'), fl = sw.querySelector('.fl'), text = lab.textContent;
@@ -3950,8 +3965,8 @@ document.querySelectorAll('[data-sw]').forEach((sw) => {
  const set = (v, anim) => { x = v; th.style.transition = anim ? 'transform .45s cubic-bezier(.2,.8,.2,1)' : 'none'; th.style.transform = 'translateX(' + v + 'px)'; fl.style.transition = anim ? 'width .45s cubic-bezier(.2,.8,.2,1)' : 'none'; fl.style.width = (v + th.offsetWidth) + 'px'; };
  function finish() {
   done = true; set(max(), true); sw.classList.add('done'); lab.textContent = 'Открываем WhatsApp…';
-  // заявка уходит в WhatsApp агентства с готовым текстом — как формы на нынешнем сайте без Tilda
-  setTimeout(() => window.open(WA_LEAD, '_blank', 'noopener'), 350);
+  // заявка уходит в WhatsApp агентства с готовым текстом
+  openWA();
   setTimeout(() => { done = false; sw.classList.remove('done'); lab.textContent = text; set(0, true); }, 2600);
  }
  set(0, false); addEventListener('resize', () => { if (!done && !d) set(0, false); });
